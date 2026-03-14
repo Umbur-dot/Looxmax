@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looxmax - Photo Rating for Self Improvement</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Looxmax</h1>
+            <p class="tagline">Upload your photo. Get rated. Level up.</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section id="upload-section" class="card">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Drag & drop your photo here</p>
+                        <span class="or-divider">or</span>
+                        <button id="browse-btn" class="btn btn-primary">Browse Files</button>
+                    </div>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section id="preview-section" class="card hidden">
+                <div class="preview-wrapper">
+                    <img id="preview-image" alt="Your uploaded photo">
+                    <button id="change-photo-btn" class="btn btn-secondary btn-sm">Change Photo</button>
+                </div>
+                <div class="rating-controls">
+                    <h2>Rate Your Photo</h2>
+                    <div id="rating-slider-container">
+                        <input type="range" id="rating-slider" min="1" max="10" step="1" value="5">
+                        <div class="slider-labels">
+                            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+                        </div>
+                    </div>
+                    <div id="rating-display" class="rating-display">
+                        <span id="rating-value">5</span>
+                        <span id="rating-label">/10</span>
+                    </div>
+                    <button id="submit-rating-btn" class="btn btn-primary btn-lg">Submit Rating</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="card hidden">
+                <div class="results-header">
+                    <img id="result-image" alt="Rated photo">
+                    <div class="score-circle" id="score-circle">
+                        <span id="final-score">5</span>
+                        <span class="score-label">/10</span>
+                    </div>
+                </div>
+                <div id="score-message" class="score-message"></div>
+                <div class="tips-section">
+                    <h3>Improvement Tips</h3>
+                    <ul id="tips-list"></ul>
+                </div>
+                <div class="action-buttons">
+                    <button id="save-btn" class="btn btn-secondary">Save Result</button>
+                    <button id="new-rating-btn" class="btn btn-primary">New Rating</button>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history-section" class="card">
+                <h2>Your Progress</h2>
+                <div id="history-empty" class="empty-state">
+                    <p>No ratings yet. Upload your first photo to get started!</p>
+                </div>
+                <div id="history-list" class="history-list hidden"></div>
+                <div id="progress-chart" class="progress-chart hidden">
+                    <h3>Rating Over Time</h3>
+                    <canvas id="chart-canvas"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Looxmax &mdash; Track your glow-up journey</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
